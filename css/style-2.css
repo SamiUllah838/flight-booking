@@ -1,0 +1,93 @@
+.summary { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.summary div {
+  flex: 1;
+  min-width: 120px;
+  background: #eff6ff;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary span { display: block; font-size: 1.9rem; color: var(--primary); font-weight: 700; }
+
+.seat-map { display: flex; flex-direction: column; gap: 6px; }
+.seat-row { display: flex; align-items: center; gap: 6px; }
+.row-num { width: 28px; color: var(--muted); font-size: 0.85rem; }
+.aisle { width: 28px; }
+
+.seat {
+  width: 36px; height: 36px;
+  border-radius: 8px 8px 4px 4px;
+  border: 1px solid transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.seat.free {
+  background: #dcfce7;
+  border-color: #4ade80;
+  color: #166534;
+  cursor: pointer;
+}
+
+.seat.free:hover { background: #bbf7d0; }
+
+.seat.taken {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.seat.picked { background: var(--primary); border-color: var(--primary-dark); color: #ffffff; }
+
+.legend { margin-top: 14px; color: var(--muted); font-size: 0.85rem; }
+.legend .seat { width: 14px; height: 14px; vertical-align: middle; margin: 0 4px 0 12px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--header-1); font-size: 0.8rem; text-transform: uppercase; background: #f8fafc; }
+tr:hover td { background: #f8fafc; }
+
+.pass {
+  font-family: "Courier New", monospace;
+  background: #fffbeb;
+  color: var(--text);
+  border: 2px dashed var(--accent);
+  border-left: 8px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  line-height: 1.7;
+}
+
+.pass h4 {
+  text-align: center;
+  color: var(--header-1);
+  border-bottom: 1px solid var(--accent);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+}
+
+.passenger-form {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.refund-box {
+  background: #fff7ed;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  margin-top: 12px;
+  border-radius: 6px;
+}
