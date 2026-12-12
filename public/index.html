@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbus A320 — Flight Booking & Cabin Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="plane-badge">✈ AIRBUS A320</span>
+            <div>
+                <h1>SkyLine Aviation Portal</h1>
+                <small>Live Cabin Availability & Reservation System</small>
+            </div>
+        </div>
+        <div class="summary-pills">
+            <div class="pill">Total <strong id="stat-total">60</strong></div>
+            <div class="pill booked-pill">Booked <strong id="stat-booked">0</strong></div>
+            <div class="pill avail-pill">Available <strong id="stat-available">60</strong></div>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <!-- LEFT: CINEMATIC AIRBUS FUSELAGE DIAGRAM -->
+        <section class="panel aircraft-stage">
+            <div class="stage-header">
+                <h2>Cabin Seat Map</h2>
+                <div class="legend">
+                    <span><i class="dot avail"></i> Available</span>
+                    <span><i class="dot sel"></i> Selected</span>
+                    <span><i class="dot bkd"></i> Booked</span>
+                </div>
+            </div>
+
+            <div class="airbus-wrapper">
+                <div class="wing wing-left"><span>LEFT WING</span></div>
+                <div class="wing wing-right"><span>RIGHT WING</span></div>
+
+                <div class="fuselage">
+                    <!-- Cockpit Nose Cone -->
+                    <div class="cockpit">
+                        <div class="windshield"></div>
+                        <span class="cockpit-label">FLIGHT DECK</span>
+                    </div>
+
+                    <!-- Cabin Interior -->
+                    <div class="cabin-body">
+                        <div class="cabin-zone first-zone">
+                            <div class="zone-title">FIRST CLASS • Rs. 15,000</div>
+                            <div class="col-letters">
+                                <span></span><span>A</span><span>B</span><span>C</span>
+                                <span class="aisle-gap"></span>
+                                <span>D</span><span>E</span><span>F</span>
+                            </div>
+                            <div id="first-class-grid"></div>
+                        </div>
+
+                        <div class="exit-row">
+                            <span>◀ EXIT</span>
+                            <span class="exit-line">OVERWING EMERGENCY EXIT</span>
+                            <span>EXIT ▶</span>
+                        </div>
+
+                        <div class="cabin-zone econ-zone">
+                            <div class="zone-title">ECONOMY CLASS • Rs. 8,000</div>
+                            <div class="col-letters">
+                                <span></span><span>A</span><span>B</span><span>C</span>
+                                <span class="aisle-gap"></span>
+                                <span>D</span><span>E</span><span>F</span>
+                            </div>
+                            <div id="economy-class-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tail Section -->
+                    <div class="tail-cone"><span>TAIL SECTION</span></div>
+                </div>
+            </div>
+        </section>
+        <!-- RIGHT: PASSENGER & ADMIN CONTROLS -->
+        <section class="panel control-panel">
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="book-tab">Book Seats</button>
+                <button class="tab-btn" data-tab="search-tab">Search / Cancel</button>
+                <button class="tab-btn admin-tab-btn" data-tab="admin-tab">🔒 Admin</button>
+            </nav>
+
+            <!-- TAB 1: BOOKING -->
+            <div id="book-tab" class="tab-content active">
+                <p class="subtitle">Select available seats on the Airbus diagram to assign passengers.</p>
+                <div id="selected-seats-form"></div>
+                <div class="fare-summary" id="booking-total-box" style="display:none;">
+                    <span>Total Group Fare</span>
+                    <strong id="booking-total-amount">Rs. 0.00</strong>
+                </div>
+                <button id="confirm-booking-btn" class="btn primary-btn" disabled>Confirm Reservation</button>
+                <div id="boarding-passes-container"></div>
+            </div>
+
+            <!-- TAB 2: PUBLIC SEARCH & CANCEL -->
+            <div id="search-tab" class="tab-content">
+                <p class="subtitle">Look up your ticket by Booking ID or Passenger Name.</p>
+                <div class="search-box">
+                    <select id="search-mode">
+                        <option value="id">Booking ID (e.g. FB1001 or 1001)</option>
+                        <option value="name">Passenger Name</option>
+                    </select>
+                    <input type="text" id="search-query" placeholder="Enter Booking ID or Name...">
+                    <button id="search-btn" class="btn primary-btn">Find Ticket</button>
+                </div>
+                <div id="search-results"></div>
+            </div>
+
+            <!-- TAB 3: ADMIN MANIFEST PANEL -->
+            <div id="admin-tab" class="tab-content">
+                <div id="admin-login-box">
+                    <p class="subtitle">Restricted Area: Enter Admin Password to view full passenger manifest.</p>
+                    <div class="search-box">
+                        <input type="password" id="admin-password-input" placeholder="Enter Admin Password">
+                        <button id="admin-login-btn" class="btn primary-btn">Unlock Manifest</button>
+                    </div>
+                </div>
+
+                <div id="admin-dashboard" style="display:none;">
+                    <div class="admin-header">
+                        <div>
+                            <h3>Passenger Manifest</h3>
+                            <small>Total Revenue: <strong id="admin-revenue">Rs. 0.00</strong></small>
+                        </div>
+                        <button id="admin-refresh-btn" class="btn secondary-btn">↻ Refresh</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Seat</th>
+                                    <th>Passenger</th>
+                                    <th>ID</th>
+                                    <th>Class</th>
+                                    <th>Fare</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-manifest-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CANCELLATION MODAL -->
+    <div id="cancel-modal" class="modal hidden">
+        <div class="modal-card">
+            <h3>Confirm Ticket Cancellation</h3>
+            <div id="cancel-details"></div>
+            <div class="modal-footer">
+                <button id="abort-cancel-btn" class="btn secondary-btn">Keep Ticket</button>
+                <button id="confirm-cancel-btn" class="btn danger-btn">Confirm Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
