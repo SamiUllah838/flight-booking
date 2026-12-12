@@ -165,4 +165,6 @@ if (require.main === module) {
     app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
 }
 
+const serverless = require('serverless-http');
 module.exports = app;
+module.exports.handler = serverless(app);
