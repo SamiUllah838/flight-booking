@@ -2,6 +2,8 @@
 
 A full-stack flight reservation web app featuring an interactive Airbus A320 seat map, fare calculation in `Rs.`, printable boarding passes and itemized receipts, booking lookup/cancellation, and an admin portal backed by Supabase and deployed on Netlify.
 
+**Live Demo:** [https://fareglide.netlify.app/](https://fareglide.netlify.app/)
+
 ## Features
 
 - **Interactive Airbus A320 seat map:** Select and deselect seats with live booked/available counts and smooth CSS transitions (`public/js/seatMap.js`).
@@ -69,3 +71,8 @@ flight-booking/
 ## Deployment
 
 Pushes and pull requests on GitHub trigger Netlify builds and Deploy Previews using `netlify.toml`. Configure the same Supabase environment variables in your Netlify site settings before deploying.
+
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
